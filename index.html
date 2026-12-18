@@ -350,6 +350,31 @@ body.reading #camBtns{display:none}
 
 /* 시작 안내 창: 책 화면처럼 둥근 크림색 종이 + 빨간 머리띠 */
 #noticeUI,#helpUI{z-index:8}
+#wardBtn{all:unset;cursor:pointer;position:absolute;z-index:4;top:12px;right:56px;height:34px;padding:0 14px;display:flex;align-items:center;gap:4px;border-radius:999px;
+  font:700 13px/1 var(--px);color:#5a3a2e;background:linear-gradient(#fffdf6,#f3e6c8);border:1.5px solid #7a2722;box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(0,0,0,.2)}
+#wardBtn:hover{background:#fff6e0}
+#wardBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#case .hbar{margin-right:150px!important}
+#wardUI{z-index:9}
+#wardBox{position:relative;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;border-radius:18px;padding:16px;
+  background:linear-gradient(#df6a5f,#d4544a 40%,#c84a41);border:2px solid #7a2722;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 12px 28px rgba(30,15,10,.35);animation:caseIn .28s cubic-bezier(.2,1.25,.4,1)}
+#wardBox .wdHead{display:flex;align-items:center;gap:10px;margin:2px 44px 8px 4px;color:#fff;font:700 18px/1 var(--px);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+#wardBox .wdHead span{font:400 12px/1 var(--px);opacity:.9}
+#wardBox .wdHint{margin:0 4px 12px;color:#fff1de;font:400 12px/1.5 var(--px)}
+#wdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:12px;border-radius:12px;background:#8a3a30;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.hatCard{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 9px;border-radius:12px;background:linear-gradient(#fffdf6,#f3e6c8);
+  border:2px solid #b9a27f;font:400 12px/1.2 var(--px);color:#4a3328;text-align:center;transition:transform .12s}
+.hatCard img{width:84px;height:84px;image-rendering:pixelated}
+.hatCard:hover{transform:translateY(-3px)}
+.hatCard:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hatCard.on{border-color:#f2c14e;box-shadow:0 0 0 3px rgba(242,193,78,.6)}
+.hatCard.on::after{content:"착용 중";font:700 10px/1 var(--px);color:#fff;background:#c84a41;padding:3px 8px;border-radius:999px}
+.hatCard.locked{cursor:default;background:#c9a98f;border-color:#a8806a;color:#6b4a3a}
+.hatCard.locked:hover{transform:none}
+.hatCard .q{width:84px;height:84px;display:grid;place-items:center;font:700 34px/1 var(--px);color:#8a6a58}
+#hatToast{position:fixed;z-index:20;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;
+  padding:10px 18px;border-radius:14px;background:#fffbe6;border:1.5px solid #3e2a20;font:700 13px/1.3 var(--px);color:#4a3328;box-shadow:0 3px 8px rgba(0,0,0,.2);text-align:center;max-width:calc(100vw - 32px)}
+#hatToast.on{opacity:1;transform:translate(-50%,0)}
 #notice,#helpBox{width:min(560px,calc(100% - 12px));max-height:calc(100dvh - 48px);display:flex;flex-direction:column;background:#c95a50;border-radius:14px;padding:10px;box-sizing:border-box;
   box-shadow:inset 0 0 0 2px #7a2722,inset 0 -5px 0 rgba(0,0,0,.15),0 14px 30px rgba(30,15,10,.35);animation:caseIn .3s cubic-bezier(.2,1.25,.4,1)}
 #notice .nhead,#helpBox .nhead{margin:4px 0 10px;padding:10px 18px;font:700 16px/1 var(--px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);border-radius:8px 0 0 8px;
@@ -501,7 +526,7 @@ body.reading #questHud{display:none}
   </div>
 </div>
 <div id="shelfUI" class="ov" role="dialog" aria-modal="true" aria-label="책꽂이">
-  <div id="case"><h2>책꽂이</h2><div class="hbar">읽고 싶은 책을 골라 주세요</div><button class="x" data-close aria-label="닫기">✕</button><div id="rows"><div class="wrap" id="spines"></div></div></div>
+  <div id="case"><h2>책꽂이</h2><div class="hbar">읽고 싶은 책을 골라 주세요</div><button id="wardBtn" aria-haspopup="dialog">👒 옷장</button><button class="x" data-close aria-label="닫기">✕</button><div id="rows"><div class="wrap" id="spines"></div></div></div>
 </div>
 <div id="bookUI" class="ov" role="dialog" aria-modal="true" aria-label="책" data-st="cover">
   <div id="closed">
@@ -527,6 +552,14 @@ body.reading #questHud{display:none}
     </section>
   </div>
 </div>
+<div id="wardUI" class="ov" role="dialog" aria-modal="true" aria-labelledby="wdTitle">
+  <div id="wardBox">
+    <div class="wdHead"><b id="wdTitle">옷장</b><span id="wdCount"></span><button class="x" id="wdClose" aria-label="닫기">✕</button></div>
+    <p class="wdHint">책을 펼쳐 읽을 때마다 숲에 새 모자가 하나씩 생겨요. 주우면 여기에 모여요.</p>
+    <div id="wdGrid"></div>
+  </div>
+</div>
+<div id="hatToast" role="status" aria-live="polite"></div>
 <div id="bubble" class="panel"></div>
 
 <script type="importmap">{"imports":{
@@ -1164,6 +1197,74 @@ const booth = {};
 }
 
 /* ---------------- 캐릭터: 하얀 강아지 (큰 머리, 검은 귀·다리) ---------------- */
+/* ---------------- 모자: 강아지 머리에 쓰는 모자들 (책을 읽으면 하나씩 해금) ---------------- */
+const HAT_LIST = [
+  {id:'santa',    name:'산타 모자'},
+  {id:'rudolph',  name:'루돌프 머리띠'},
+  {id:'party',    name:'고깔모자'},
+  {id:'fedora',   name:'중절모'},
+  {id:'propeller',name:'바람개비 모자'},
+  {id:'crown',    name:'왕관'},
+  {id:'beret',    name:'베레모'},
+];
+const SPINNERS = new Set();
+function makeHat(id){
+  const L = (c)=> new THREE.MeshLambertMaterial({color:c, flatShading:true});
+  const M = (geo, mat, x=0, y=0, z=0)=>{ const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); return m; };
+  const hat = new THREE.Group();
+  if(id === 'santa'){
+    const red = L('#d8352f'), fur = L('#fbfaf5'); hat.rotation.set(-.22, 0, .16);
+    const brim = M(new THREE.TorusGeometry(.27, .075, 7, 18), fur); brim.rotation.x = Math.PI/2; hat.add(brim);
+    hat.add(M(new THREE.CylinderGeometry(.15, .28, .3, 12), red, 0, .17));
+    const tip = new THREE.Group(); tip.position.set(0,.31,0); tip.rotation.set(-.85, 0, -.35); hat.add(tip);
+    tip.add(M(new THREE.ConeGeometry(.15, .38, 12), red, 0, .18), M(new THREE.SphereGeometry(.15, 12, 8), red), M(new THREE.IcosahedronGeometry(.085, 1), fur, 0, .38));
+  } else if(id === 'rudolph'){
+    const band = L('#7a4a2a'), ant = L('#a8743f'), bell = L('#e8b83a'), red = L('#e0362c');
+    const hb = M(new THREE.TorusGeometry(.3, .035, 6, 20, Math.PI), band); hb.rotation.y = Math.PI/2; hb.position.y = -.08; hat.add(hb);
+    for(const sx of [-1,1]){ const a = new THREE.Group(); a.position.set(sx*.13, .1, 0); a.rotation.z = -sx*.35; hat.add(a);
+      a.add(M(new THREE.CylinderGeometry(.035, .045, .36, 6), ant, 0, .16));
+      for(const [y,dir,len] of [[.12,1,.16],[.24,-1,.13],[.3,1,.12]]){ const b = M(new THREE.CylinderGeometry(.026, .032, len, 6), ant, sx*dir*.06, y+.04); b.rotation.z = -sx*dir*1.0; a.add(b); }
+      a.add(M(new THREE.SphereGeometry(.04, 8, 6), ant, 0, .34)); }
+    hat.add(M(new THREE.SphereGeometry(.06, 10, 8), bell, 0, .02, .26));               // 방울
+    hat.add(M(new THREE.SphereGeometry(.03, 8, 6), red, 0, .02, .31));
+  } else if(id === 'party'){
+    const cols = ['#4aa3df','#f2c14e','#e5625e','#7cc47a']; hat.rotation.set(-.1, 0, -.18);
+    for(let i=0;i<4;i++){ const r0 = .24*(1 - i/4), r1 = .24*(1 - (i+1)/4), h = .13;
+      hat.add(M(new THREE.CylinderGeometry(Math.max(r1,.004), r0, h, 14), L(cols[i]), 0, h/2 + i*h)); }
+    hat.add(M(new THREE.IcosahedronGeometry(.075, 1), L('#ffffff'), 0, .54));
+    for(let k=0;k<7;k++){ const a = k/7*Math.PI*2; hat.add(M(new THREE.IcosahedronGeometry(.035, 0), L(cols[k%4]), Math.cos(a)*.24, .02, Math.sin(a)*.24)); }
+  } else if(id === 'fedora'){
+    const felt = L('#6b4a36'), dark = L('#3e2a20'); hat.rotation.set(-.08, 0, .1);
+    hat.add(M(new THREE.CylinderGeometry(.42, .42, .035, 20), felt, 0, .02));
+    hat.add(M(new THREE.CylinderGeometry(.2, .25, .26, 16), felt, 0, .16));
+    hat.add(M(new THREE.CylinderGeometry(.255, .255, .06, 16), dark, 0, .07));       // 띠
+    const dent = M(new THREE.BoxGeometry(.06, .05, .3), dark, 0, .29); hat.add(dent);  // 위쪽 주름
+    hat.add(M(new THREE.BoxGeometry(.05, .07, .02), L('#d9a441'), .18, .08, .16));     // 깃털 장식 대신 작은 핀
+  } else if(id === 'propeller'){
+    const c1 = L('#e5534b'), c2 = L('#3f8fd8'), y = L('#f5c842');
+    for(let k=0;k<4;k++){ const seg = M(new THREE.SphereGeometry(.28, 12, 8, k*Math.PI/2, Math.PI/2, 0, Math.PI/2), k%2 ? c1 : c2); hat.add(seg); }
+    const bill = M(new THREE.CylinderGeometry(.2, .2, .03, 14, 1, false, -Math.PI/2.4, Math.PI/1.2), c2, 0, .005, .12); bill.scale.z = 1.4; hat.add(bill);
+    hat.add(M(new THREE.CylinderGeometry(.02, .02, .16, 6), y, 0, .34));
+    const prop = new THREE.Group(); prop.position.y = .42; hat.add(prop);
+    for(const [c, r] of [[c1,0],[c2,Math.PI/2],[y,Math.PI],[c1,Math.PI*1.5]]){ const b = M(new THREE.BoxGeometry(.24, .015, .07), c, .12, 0, 0); const h = new THREE.Group(); h.rotation.y = r; h.add(b); b.rotation.x = .3; prop.add(h); }
+    prop.add(M(new THREE.SphereGeometry(.035, 8, 6), y));
+    hat.userData.spin = prop;
+  } else if(id === 'crown'){
+    const gold = new THREE.MeshLambertMaterial({color:'#f2c441', flatShading:true, emissive:'#5a3a00'});
+    hat.add(M(new THREE.CylinderGeometry(.24, .23, .12, 16, 1, true), gold, 0, .06));
+    for(let k=0;k<8;k++){ const a = k/8*Math.PI*2; const sp = M(new THREE.ConeGeometry(.05, .14, 4), gold, Math.cos(a)*.235, .19, Math.sin(a)*.235); hat.add(sp);
+      hat.add(M(new THREE.IcosahedronGeometry(.025, 0), L(k%2 ? '#e0362c' : '#3f8fd8'), Math.cos(a)*.245, .06, Math.sin(a)*.245)); }
+    gold.side = THREE.DoubleSide;
+  } else if(id === 'beret'){
+    const navy = L('#2f3e6b'); hat.rotation.set(-.15, 0, .3);
+    const top = M(new THREE.SphereGeometry(.32, 16, 10), navy, .04, .05); top.scale.set(1, .32, 1); hat.add(top);
+    hat.add(M(new THREE.CylinderGeometry(.24, .25, .05, 16), L('#253159'), 0, -.01));
+    hat.add(M(new THREE.CylinderGeometry(.015, .02, .07, 6), navy, .04, .15));
+  }
+  hat.traverse(o=>{ if(o.isMesh) o.castShadow = true; });
+  return hat;
+}
+
 const hero = (()=>{
   const g = new THREE.Group(), rig = new THREE.Group(); g.add(rig);
   const white = new THREE.MeshLambertMaterial({color:'#fbfaf5'}), earW = new THREE.MeshLambertMaterial({color:'#efe9dd'}), black = new THREE.MeshLambertMaterial({color:'#1e1b1b'});
@@ -1199,18 +1300,10 @@ const hero = (()=>{
   const ears = [];
   for(const sx of [-1,1]){ const ear = new THREE.Group(); ear.position.set(sx*.3,.24,-.04); ear.rotation.set(.1, 0, sx*.42);
     const e = new THREE.Mesh(S(.13, 12, 9), earW); e.scale.set(.42,1.75,.85); e.position.y = -.2; ear.add(e); head.add(ear); ears.push(ear); }
-  // 산타 모자: 빨간 고깔 + 하얀 털 테두리 + 끝이 살짝 꺾인 뾰족한 끝에 하얀 방울
-  { const red = new THREE.MeshLambertMaterial({color:'#d8352f', flatShading:true}), fur = new THREE.MeshLambertMaterial({color:'#fbfaf5', flatShading:true});
-    const hat = new THREE.Group(); hat.position.set(0,.26,-.03); hat.rotation.set(-.22, 0, .16); head.add(hat);
-    const brim = new THREE.Mesh(new THREE.TorusGeometry(.27, .075, 7, 18), fur); brim.rotation.x = Math.PI/2; hat.add(brim);
-    const low = new THREE.Mesh(new THREE.CylinderGeometry(.15, .28, .3, 12), red); low.position.y = .17; hat.add(low);
-    const tip = new THREE.Group(); tip.position.set(0,.31,0); tip.rotation.set(-.85, 0, -.35); hat.add(tip);   // 위쪽이 뒤로 축 늘어짐
-    const up = new THREE.Mesh(new THREE.ConeGeometry(.15, .38, 12), red); up.position.y = .18; tip.add(up);
-    tip.add(new THREE.Mesh(new THREE.SphereGeometry(.15, 12, 8), red));   // 꺾이는 부분 이음새
-    const pom = new THREE.Mesh(new THREE.IcosahedronGeometry(.085, 1), fur); pom.position.y = .38; tip.add(pom); }
+  const hatSlot = new THREE.Group(); hatSlot.position.set(0,.26,-.03); head.add(hatSlot); hatSlot.add(makeHat('santa'));   // 기본: 산타 모자
   rig.traverse(o=>{ if(o.isMesh && o.material !== blushM && o.material !== ink) o.castShadow = true; });
   scene.add(g);
-  return {g, rig, head, armL, armR, footL, footR, tail, ears};
+  return {g, rig, head, armL, armR, footL, footR, tail, ears, hatSlot};
 })();
 
 /* ---------------- 날씨: 햇살(초록 나무 · 낙엽 없음 · 풀) / 낙엽(가을) ---------------- */
@@ -1566,6 +1659,85 @@ const hero = (()=>{
   };
 }
 
+/* ---------------- 모자 해금: 책을 읽으면 숲에 모자가 생기고, 주우면 쓰고 옷장에 모임 ---------------- */
+{
+  const owned = new Set(['santa']); let wearing = 'santa';
+  const read = new Set(); let nextHat = 1;           // HAT_LIST[0]은 기본 산타 모자
+  const wear = id=>{ wearing = id; for(const c of [...hero.hatSlot.children]){ hero.hatSlot.remove(c); if(c.userData.spin) SPINNERS.delete(c.userData.spin); }
+    const h = makeHat(id); hero.hatSlot.add(h); if(h.userData.spin) SPINNERS.add(h.userData.spin); renderWard(); };
+  // 모자가 생길 빈 바닥: 나무·오브젝트에서 먼 곳, 서로 떨어지게 (항상 같은 순서)
+  let SPOTS = null;
+  const findSpots = ()=>{
+    const bushP = []; { const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), b = window.__bush; if(b) for(let i=0;i<b.count;i++){ b.getMatrixAt(i, m4); p.setFromMatrixPosition(m4); bushP.push({x:p.x, z:p.z}); } }
+    const avoid = [...(window.__redBooks||[]).map(b=>b.p)];
+    const clr = (x,z)=>{ let d = 99;
+      for(const t of treeInfo) d = Math.min(d, Math.hypot(t.x-x, t.z-z) - 1.4*t.scale);
+      for(const c of colliders) d = Math.min(d, Math.hypot(c.x-x, c.z-z) - Math.max(c.r, c.on||0) - .3);
+      for(const b of bushP) d = Math.min(d, Math.hypot(b.x-x, b.z-z) - .6);
+      for(const a of avoid) d = Math.min(d, Math.hypot(a.x-x, a.z-z) - 2);
+      return d; };
+    const S0 = MAIN[START_I], cand = [];
+    for(let x=-WALK_R; x<=WALK_R; x+=.75) for(let z=-WALK_R; z<=WALK_R; z+=.75){
+      if(Math.hypot(x,z) > WALK_R-3 || onPath(x,z,1.2) || Math.hypot(x-SHELF.x, z-SHELF.z) < 4.5) continue;
+      const c = clr(x,z); if(c > 1.6) cand.push({x, z, c, dl:Math.hypot(x-SHELF.x, z-SHELF.z)}); }
+    // 도서관에서 가까운 넓은 자리부터: 책을 읽고 나오면 금방 보이게
+    cand.sort((a,b)=> (b.c - b.dl*.12) - (a.c - a.dl*.12));
+    const out = []; for(const p of cand){ if(out.every(q=> Math.hypot(q.x-p.x, q.z-p.z) > 7)) out.push(p); if(out.length >= HAT_LIST.length) break; }
+    return out; };
+  const glowTex = (()=>{ const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,236,170,.95)'); g.addColorStop(.6,'rgba(255,210,120,.4)'); g.addColorStop(1,'rgba(255,210,120,0)'); x.fillStyle = g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  const ground = [];   // 바닥에 놓인 모자들
+  const spawn = ()=>{
+    if(nextHat >= HAT_LIST.length) return false;
+    SPOTS = SPOTS || findSpots(); const p = SPOTS[(nextHat-1) % SPOTS.length]; const id = HAT_LIST[nextHat].id; nextHat++;
+    const g = new THREE.Group(); g.position.set(p.x, heightAt(p.x, p.z), p.z); scene.add(g);
+    const h = makeHat(id); h.scale.setScalar(1.7); h.position.y = .75; g.add(h); if(h.userData.spin) SPINNERS.add(h.userData.spin);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({map:glowTex, transparent:true, depthWrite:false})); glow.rotation.x = -Math.PI/2; glow.position.y = .06; g.add(glow);
+    ground.push({g, h, glow, id, p, t:0, got:false}); return true; };
+  const toastEl = document.getElementById('hatToast'); let toastT = 0;
+  const toast = msg=>{ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=> toastEl.classList.remove('on'), 3200); };
+  window.__onRead = i=>{
+    if(read.has(i)) return; read.add(i);
+    if(spawn()) toast(`🎁 숲에 새 모자가 나타났어요! (${HAT_LIST[nextHat-1].name})`); };
+
+  // 옷장: 모자 썸네일은 작은 렌더러로 한 번씩 그려 둠
+  let thumbR = null; const thumbs = {};
+  const thumb = id=>{ if(thumbs[id]) return thumbs[id];
+    try{
+      if(!thumbR){ thumbR = new THREE.WebGLRenderer({antialias:false, alpha:true, preserveDrawingBuffer:true}); thumbR.setSize(84, 84); thumbR.setPixelRatio(1); thumbR.outputColorSpace = THREE.SRGBColorSpace; }
+      const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#fff8ea', '#8a7a6a', 2.2)); const dl = new THREE.DirectionalLight('#ffffff', 1.6); dl.position.set(2, 3, 2.5); sc.add(dl);
+      const h = makeHat(id); h.rotation.y += .5; sc.add(h);
+      const box = new THREE.Box3().setFromObject(h), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
+      const cam = new THREE.PerspectiveCamera(30, 1, .01, 20); cam.position.set(c.x, c.y + sz*.55, c.z + sz*1.6); cam.lookAt(c);
+      thumbR.render(sc, cam); thumbs[id] = thumbR.domElement.toDataURL();
+    }catch(e){ thumbs[id] = ''; }
+    return thumbs[id]; };
+  const wardUI = document.getElementById('wardUI'), grid = document.getElementById('wdGrid');
+  function renderWard(){
+    if(!wardUI.classList.contains('on')) return;
+    grid.innerHTML = '';
+    for(const h of HAT_LIST){ const has = owned.has(h.id); const b = document.createElement('button'); b.className = 'hatCard' + (has ? '' : ' locked') + (wearing === h.id ? ' on' : '');
+      if(has){ const im = document.createElement('img'); im.alt = ''; im.src = thumb(h.id); b.appendChild(im); const n = document.createElement('span'); n.textContent = h.name; b.appendChild(n);
+        b.setAttribute('aria-label', h.name + (wearing === h.id ? ' (착용 중)' : ' 쓰기')); b.addEventListener('click', ()=> wear(h.id)); }
+      else { b.disabled = true; b.innerHTML = '<span class="q">?</span><span>아직 못 찾았어요</span>'; b.setAttribute('aria-label','잠긴 모자'); }
+      grid.appendChild(b); }
+    document.getElementById('wdCount').textContent = `${owned.size} / ${HAT_LIST.length}`; }
+  document.getElementById('wardBtn').addEventListener('click', ()=>{ keys.clear(); wardUI.classList.add('on'); renderWard(); setTimeout(()=>{ try{ grid.querySelector('.hatCard.on')?.focus(); }catch(e){} }, 50); });
+  document.getElementById('wdClose').addEventListener('click', ()=> wardUI.classList.remove('on'));
+  wardUI.addEventListener('click', e=>{ if(e.target === wardUI) wardUI.classList.remove('on'); });
+
+  const pt = window.__snowTick; let last = 0;
+  window.__snowTick = (t, P)=>{ pt(t, P); const dt = Math.min(.05, t - last); last = t;
+    for(const s of SPINNERS) s.rotation.y += dt*9;
+    for(const o of ground){
+      if(!o.got){ o.h.position.y = .75 + Math.sin(t*2 + o.p.x)*.12; o.h.rotation.y += dt*.9; o.glow.material.opacity = .65 + .35*Math.sin(t*3 + o.p.z);
+        if(Math.hypot(P.x-o.p.x, P.z-o.p.z) < 1.2 && !uiOpen()){ o.got = true; owned.add(o.id); wear(o.id); if(o.h.userData.spin) SPINNERS.delete(o.h.userData.spin);
+          const nm = HAT_LIST.find(h=>h.id===o.id).name; say(`${nm}을(를) 얻었어요! 옷장에서 바꿔 쓸 수 있어요`, 3); } }
+      else if(o.t < 1){ o.t = Math.min(1, o.t + dt*1.8); o.h.position.y = .75 + o.t*1.4; o.h.rotation.y += dt*8; const k = 1 - o.t; o.h.scale.setScalar(Math.max(.001, 1.7*k)); o.glow.material.opacity = k; if(o.t >= 1) o.g.visible = false; }
+    }
+  };
+}
+
 /* ---------------- 하늘 ---------------- */
 const skyU = { top:{value:new THREE.Color()}, bottom:{value:new THREE.Color()} };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(200,24,12), new THREE.ShaderMaterial({
@@ -1662,6 +1834,7 @@ addEventListener('keydown', e=>{
   const k = keyOf(e);
   if(noticeUI.classList.contains('on')){ if(k==='escape') noticeUI.classList.remove('on'); return; }
   if(helpUI.classList.contains('on')){ if(k==='escape') helpUI.classList.remove('on'); return; }
+  { const w = document.getElementById('wardUI'); if(w.classList.contains('on')){ if(k==='escape') w.classList.remove('on'); return; } }
   if(uiOpen()){ if(k==='escape') closeTop(); return; }
   if(!e.repeat && (e.code==='KeyQ' || e.code==='KeyE')){ turnCam(e.code==='KeyQ' ? -1 : 1); return; }
   if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
@@ -1701,7 +1874,7 @@ const helpUI = document.getElementById('helpUI');
 document.getElementById('hpOk').addEventListener('click', ()=>{ helpUI.classList.remove('on'); keys.clear(); });
 document.getElementById('helpBtn').addEventListener('click', ()=>{ keys.clear(); helpUI.classList.add('on'); setTimeout(()=>{ try{ document.getElementById('hpOk').focus(); }catch(e){} }, 50); });
 helpUI.addEventListener('click', e=>{ if(e.target===helpUI) helpUI.classList.remove('on'); });
-const uiOpen = ()=> noticeUI.classList.contains('on') || helpUI.classList.contains('on') || shelfUI.classList.contains('on') || bookUI.classList.contains('on');
+const uiOpen = ()=> noticeUI.classList.contains('on') || helpUI.classList.contains('on') || document.getElementById('wardUI').classList.contains('on') || shelfUI.classList.contains('on') || bookUI.classList.contains('on');
 document.getElementById('ntOk').addEventListener('click', ()=>{ noticeUI.classList.remove('on'); keys.clear(); });
 document.getElementById('infoBtn').addEventListener('click', ()=>{ keys.clear(); noticeUI.classList.add('on'); setTimeout(()=>{ try{ document.getElementById('ntOk').focus(); }catch(e){} }, 50); });
 noticeUI.addEventListener('click', e=>{ if(e.target===noticeUI) noticeUI.classList.remove('on'); });
@@ -1751,6 +1924,7 @@ function pixelCover(src){
   _pxCache.set(src, p); return p; }
 function openBook(i, fromEl, direct){
   curBook = (i+BOOK_N)%BOOK_N; const b = books[curBook];
+  if(direct) window.__onRead && window.__onRead(curBook);
   bookUI.dataset.st = direct ? 'open' : 'cover';
   { const cc = document.getElementById('closed');
     if(fromEl){ const r = fromEl.getBoundingClientRect(); cc.style.setProperty('--fx', (r.left + r.width/2 - innerWidth/2)+'px'); cc.style.setProperty('--fy', (r.top + r.height/2 - innerHeight/2)+'px'); }
@@ -1786,7 +1960,7 @@ document.getElementById('nextB').addEventListener('click', ()=>openBook(curBook+
 document.getElementById('toShelf2').addEventListener('click', openShelf);
 document.getElementById('cPrev').addEventListener('click', ()=>openBook(curBook-1));
 document.getElementById('cNext').addEventListener('click', ()=>openBook(curBook+1));
-document.getElementById('coverBtn').addEventListener('click', ()=>{ bookUI.dataset.st = 'open'; const bk = document.getElementById('book');
+document.getElementById('coverBtn').addEventListener('click', ()=>{ bookUI.dataset.st = 'open'; window.__onRead && window.__onRead(curBook); const bk = document.getElementById('book');
   bk.style.setProperty('--fx','0px'); bk.style.setProperty('--fy','0px'); bk.style.setProperty('--s0','.9'); bk.style.animation = 'none'; void bk.offsetWidth; bk.style.animation = '';
   const cv = document.getElementById('cover'); cv.style.animation = 'none'; void cv.offsetWidth; cv.style.animation = ''; });
 [shelfUI, bookUI].forEach(o=>o.addEventListener('click', e=>{ if(e.target===o) closeAll(); }));
