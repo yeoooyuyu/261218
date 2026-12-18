@@ -1219,7 +1219,7 @@ const booth = {};
 /* ---------------- 모자: 강아지 머리에 쓰는 모자들 (책을 읽으면 하나씩 해금) ---------------- */
 const HAT_LIST = [
   {id:'santa',    name:'산타 모자'},
-  {id:'rudolph',  name:'루돌프 머리띠'},
+  {id:'rudolph',  name:'루돌프 뿔'},
   {id:'party',    name:'고깔모자'},
   {id:'fedora',   name:'중절모'},
   {id:'propeller',name:'바람개비 모자'},
@@ -1239,13 +1239,10 @@ function makeHat(id){
     tip.add(M(new THREE.ConeGeometry(.15, .38, 12), red, 0, .18), M(new THREE.SphereGeometry(.15, 12, 8), red), M(new THREE.IcosahedronGeometry(.085, 1), fur, 0, .38));
   } else if(id === 'rudolph'){
     const band = L('#7a4a2a'), ant = L('#a8743f'), bell = L('#e8b83a'), red = L('#e0362c');
-    const hb = M(new THREE.TorusGeometry(.3, .035, 6, 20, Math.PI), band); hb.rotation.y = Math.PI/2; hb.position.y = -.08; hat.add(hb);
-    for(const sx of [-1,1]){ const a = new THREE.Group(); a.position.set(sx*.13, .1, 0); a.rotation.z = -sx*.35; hat.add(a);
+    for(const sx of [-1,1]){ const a = new THREE.Group(); a.position.set(sx*.13, .02, 0); a.rotation.z = -sx*.35; hat.add(a);
       a.add(M(new THREE.CylinderGeometry(.035, .045, .36, 6), ant, 0, .16));
       for(const [y,dir,len] of [[.12,1,.16],[.24,-1,.13],[.3,1,.12]]){ const b = M(new THREE.CylinderGeometry(.026, .032, len, 6), ant, sx*dir*.06, y+.04); b.rotation.z = -sx*dir*1.0; a.add(b); }
       a.add(M(new THREE.SphereGeometry(.04, 8, 6), ant, 0, .34)); }
-    hat.add(M(new THREE.SphereGeometry(.06, 10, 8), bell, 0, .02, .26));               // 방울
-    hat.add(M(new THREE.SphereGeometry(.03, 8, 6), red, 0, .02, .31));
   } else if(id === 'party'){
     const cols = ['#4aa3df','#f2c14e','#e5625e','#7cc47a']; hat.rotation.set(-.1, 0, -.18);
     for(let i=0;i<4;i++){ const r0 = .24*(1 - i/4), r1 = .24*(1 - (i+1)/4), h = .13;
